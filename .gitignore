@@ -3,3 +3,6 @@ __pycache__/
 .env
 .venv/
 venv/
+
+# database dumps (contain real user data)
+backups/
