@@ -29,7 +29,7 @@ VOUCHERS = {
     "FREESHIP": {"type": "amt", "val": 30_000},
 }
 
-SHIPPING_FEES = {"standard": 20_000, "express": 45_000}
+SHIPPING_FEES = {"standard": 30_000}  # express shipping was removed
 ITEM_STAGES = ["processing", "shipped", "delivered"]
 
 

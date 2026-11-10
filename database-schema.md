@@ -86,7 +86,7 @@ nhau: `UNIQUE(buyer_id, product_id, color, size)`.
 
 ## 9. Bảng `orders`
 
-Thêm `shipping_method` (`'standard'`/`'express'`, phí tương ứng trong `SHIPPING_FEES` ở
+Thêm `shipping_method` (hiện chỉ nhận `'standard'` — 30.000đ; `'express'` chỉ còn ở đơn cũ; phí trong `SHIPPING_FEES` ở
 `app/routers/orders.py`) và `shipping_fee`. `status` mở rộng thành
 `'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled'` — **cột này được SUY RA**, ứng
 dụng không cho sửa tay trực tiếp (xem `_recompute_order_status()` bên dưới).

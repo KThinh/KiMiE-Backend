@@ -278,7 +278,7 @@ class OrderCreateIn(BaseModel):
     recipient_email: EmailStr
     recipient_phone: Optional[str] = None
     shipping_address: str = Field(min_length=1, max_length=400)
-    shipping_method: str = Field(default="standard")  # 'standard' | 'express'
+    shipping_method: str = Field(default="standard")  # only 'standard' is accepted
     voucher_code: Optional[str] = None
     items: list[OrderItemIn] = Field(min_length=1)
 
