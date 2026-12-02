@@ -345,6 +345,9 @@ class ReviewOut(BaseModel):
     images: list[str] = Field(default_factory=list)
     created_at: datetime
     updated_at: datetime
+    shop_name: Optional[str] = None
+    seller_reply: Optional[str] = None      # the shop's reply shown under the review
+    seller_reply_at: Optional[datetime] = None
 
 
 class MyReviewOut(BaseModel):
@@ -357,6 +360,8 @@ class MyReviewOut(BaseModel):
     images: list[str] = Field(default_factory=list)
     created_at: datetime
     updated_at: datetime
+    seller_reply: Optional[str] = None
+    seller_reply_at: Optional[datetime] = None
 
 
 class ReviewListOut(BaseModel):

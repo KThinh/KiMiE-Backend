@@ -136,6 +136,8 @@ nhận thanh toán (báo bên còn lại), giao dịch thất bại, cập nhậ
 
 ## 13. Bảng `reviews` + `review_images` (mới)
 
+Thêm `seller_reply TEXT` + `seller_reply_at TIMESTAMP` (NULL được): câu trả lời của gian hàng, hiển thị ngay dưới đánh giá.
+
 `reviews` giữ nguyên (`UNIQUE(product_id, buyer_id)`, upsert khi đánh giá lại). Ảnh đính kèm
 tách bảng riêng `review_images (id, review_id FK ON DELETE CASCADE, image_url)` vì 1 đánh giá có
 thể có nhiều ảnh. **Ràng buộc mới ở tầng API** (không phải constraint DB): chỉ được đánh giá sản

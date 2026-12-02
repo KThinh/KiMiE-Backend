@@ -14,7 +14,7 @@ me_router = APIRouter(prefix="/api/reviews", tags=["reviews"])
 def my_reviews(user: dict = Depends(get_current_user), db: psycopg.Connection = Depends(get_db)):
     rows = db.execute(
         """SELECT r.id, r.product_id, p.name AS product_name, p.image_url AS product_image,
-                  r.rating, r.comment, r.created_at, r.updated_at,
+                  r.rating, r.comment, r.seller_reply, r.seller_reply_at, r.created_at, r.updated_at,
                   COALESCE(
                       (SELECT array_agg(ri.image_url ORDER BY ri.id) FROM review_images ri WHERE ri.review_id = r.id),
                       ARRAY[]::text[]
@@ -31,11 +31,15 @@ def my_reviews(user: dict = Depends(get_current_user), db: psycopg.Connection = 
 
 REVIEW_SELECT = """
 SELECT r.id, r.product_id, r.buyer_id, u.name AS buyer_name, r.rating, r.comment, r.created_at, r.updated_at,
+       r.seller_reply, r.seller_reply_at, COALESCE(sp.shop_name, su.name) AS shop_name,
        COALESCE(
            (SELECT array_agg(ri.image_url ORDER BY ri.id) FROM review_images ri WHERE ri.review_id = r.id),
            ARRAY[]::text[]
        ) AS images
 FROM reviews r JOIN users u ON u.id = r.buyer_id
+JOIN products p ON p.id = r.product_id
+JOIN users su ON su.id = p.seller_id
+LEFT JOIN seller_profiles sp ON sp.user_id = p.seller_id
 """
 
 
